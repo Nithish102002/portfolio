@@ -139,12 +139,17 @@ export class App implements AfterViewInit {
 
   private updateActive(): void {
     const scrollY = window.scrollY;
-    const doc = document.documentElement;
-    if (window.innerHeight + scrollY >= doc.scrollHeight - 4) {
-      this.active.set(this.sectionIds[this.sectionIds.length - 1]);
+    if (scrollY < 80) {
+      this.active.set('home');
       return;
     }
-    const offset = scrollY + 120;
+    const doc = document.documentElement;
+    const isBottom = scrollY > 300 && window.innerHeight + scrollY >= doc.scrollHeight - 25;
+    if (isBottom) {
+      this.active.set('contact');
+      return;
+    }
+    const offset = scrollY + 140;
     let current = 'home';
     for (const id of this.sectionIds) {
       const el = document.getElementById(id);
