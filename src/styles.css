@@ -16,6 +16,19 @@
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --font-display: 'Open Sans', 'Segoe UI', system-ui, sans-serif;
   --font-body: 'Open Sans', 'Segoe UI', system-ui, sans-serif;
+
+  --bs-primary: #2563eb;
+  --bs-primary-rgb: 37, 99, 235;
+  --bs-link-color: #2563eb;
+  --bs-link-color-rgb: 37, 99, 235;
+  --bs-link-hover-color: #1d4ed8;
+  --bs-link-hover-color-rgb: 29, 78, 216;
+  --bs-body-color: #0f172a;
+  --bs-body-bg: #eff6ff;
+  --bs-border-color: #e2e8f0;
+  --bs-body-font-family: 'Open Sans', 'Segoe UI', system-ui, sans-serif;
+  --bs-body-font-weight: 400;
+  --bs-body-line-height: 1.6;
 }
 
 html {
