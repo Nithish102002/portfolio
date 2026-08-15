@@ -772,6 +772,9 @@ img {
   justify-content: center;
   width: 52px;
   height: 52px;
+  flex: 0 0 52px;
+  flex-shrink: 0;
+  aspect-ratio: 1 / 1;
   border-radius: 14px;
   background: var(--primary);
   color: #ffffff;
@@ -840,9 +843,19 @@ img {
 
 .about-item {
   display: flex;
+  flex-direction: row;
   align-items: flex-start;
   gap: 16px;
   padding: 22px;
+}
+
+.about-item .icon-tile {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  flex-shrink: 0;
+  aspect-ratio: 1 / 1;
+  border-radius: 14px;
 }
 
 .about-item h3 {
