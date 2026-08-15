@@ -69,7 +69,7 @@ img {
   height: 3px;
   width: 0;
   z-index: 100;
-  background: linear-gradient(90deg, var(--primary), #60a5fa);
+  background: linear-gradient(90deg, var(--primary), #fb7185);
   transition: width 0.15s linear;
 }
 
@@ -182,10 +182,10 @@ img {
   right: 0;
   width: 300px;
   padding: 20px 18px 18px;
-  background: linear-gradient(180deg, #ffffff 0%, #f4f8ff 100%);
-  border: 1px solid #dbe7fb;
+  background: linear-gradient(180deg, #ffffff 0%, #fff1f2 100%);
+  border: 1px solid #fecdd3;
   border-radius: 18px;
-  box-shadow: 0 18px 40px -10px rgba(37, 99, 235, 0.35);
+  box-shadow: 0 18px 40px -10px rgba(225, 29, 72, 0.35);
   z-index: 80;
   display: flex;
   flex-direction: column;
@@ -306,7 +306,7 @@ img {
 .hero::before {
   width: 420px;
   height: 420px;
-  background: rgba(37, 99, 235, 0.28);
+  background: rgba(225, 29, 72, 0.28);
   top: -140px;
   right: -120px;
 }
@@ -314,7 +314,7 @@ img {
 .hero::after {
   width: 360px;
   height: 360px;
-  background: rgba(96, 165, 250, 0.32);
+  background: rgba(251, 113, 133, 0.32);
   bottom: -160px;
   left: -100px;
   animation-delay: -7s;
@@ -494,8 +494,8 @@ img {
   height: 280px;
   border-radius: 50%;
   padding: 8px;
-  background: linear-gradient(135deg, var(--primary), #60a5fa);
-  box-shadow: 0 18px 44px rgba(37, 99, 235, 0.28);
+  background: linear-gradient(135deg, var(--primary), #fb7185);
+  box-shadow: 0 18px 44px rgba(225, 29, 72, 0.28);
 }
 
 .hero-photo-ring img {
@@ -511,7 +511,7 @@ img {
   position: absolute;
   inset: -14px;
   border-radius: 50%;
-  border: 1.5px dashed rgba(37, 99, 235, 0.35);
+  border: 1.5px dashed rgba(225, 29, 72, 0.35);
   animation: spin 24s linear infinite;
 }
 
@@ -586,9 +586,9 @@ img {
 .btn-primary {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, var(--primary), #3b82f6);
+  background: linear-gradient(135deg, var(--primary), #fb7185);
   color: #fff;
-  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+  box-shadow: 0 8px 20px rgba(225, 29, 72, 0.35);
 }
 
 .btn-primary::after {
@@ -617,7 +617,7 @@ img {
 
 .btn-primary:hover {
   background: var(--primary-dark);
-  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.4);
+  box-shadow: 0 12px 28px rgba(225, 29, 72, 0.4);
 }
 
 .btn-outline {
@@ -652,7 +652,7 @@ img {
   width: 0;
   height: 4px;
   border-radius: 2px;
-  background: linear-gradient(90deg, var(--primary), #60a5fa);
+  background: linear-gradient(90deg, var(--primary), #fb7185);
   margin-top: 10px;
   transition: width 0.8s var(--ease);
 }
@@ -680,7 +680,7 @@ img {
 .card:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow-md);
-  border-color: #c7d7f7;
+  border-color: #fecdd3;
 }
 
 /* ---------- Scroll reveal ---------- */
@@ -739,7 +739,7 @@ img {
 .timeline-card:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow-md);
-  border-color: #c7d7f7;
+  border-color: #fecdd3;
 }
 
 /* ---------- Accordion body fade ---------- */
@@ -761,7 +761,7 @@ img {
 
 .chip:hover {
   transform: translateY(-2px) scale(1.05);
-  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.18);
+  box-shadow: 0 6px 14px rgba(225, 29, 72, 0.18);
 }
 
 /* ---------- Icon tiles ---------- */
@@ -772,9 +772,9 @@ img {
   width: 52px;
   height: 52px;
   border-radius: 14px;
-  background: var(--primary, #2563eb);
+  background: var(--primary, #e11d48);
   color: #ffffff;
-  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+  box-shadow: 0 8px 20px rgba(225, 29, 72, 0.3);
   transition: transform 0.3s var(--ease);
 }
 
@@ -860,8 +860,8 @@ img {
 .about-item:hover {
   transform: scale(1.03);
   border-color: var(--primary);
-  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.18);
-  background: linear-gradient(180deg, #ffffff, #eef5ff);
+  box-shadow: 0 12px 28px rgba(225, 29, 72, 0.18);
+  background: linear-gradient(180deg, #ffffff, #fff1f2);
 }
 
 .about-item:hover h3,
@@ -924,7 +924,7 @@ img {
 
 .chip:hover {
   transform: translateY(-2px);
-  background: #dbeafe;
+  background: #ffe4e6;
 }
 
 /* ---------- Experience ---------- */
@@ -947,7 +947,7 @@ img {
   bottom: 26px;
   width: 2px;
   border-radius: 2px;
-  background: linear-gradient(180deg, var(--primary), rgba(37, 99, 235, 0.12));
+  background: linear-gradient(180deg, var(--primary), rgba(225, 29, 72, 0.12));
 }
 
 .timeline-card::after {
@@ -966,10 +966,10 @@ img {
 
 @keyframes dotPulse {
   70% {
-    box-shadow: 0 0 0 10px rgba(37, 99, 235, 0);
+    box-shadow: 0 0 0 10px rgba(225, 29, 72, 0);
   }
   100% {
-    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0);
+    box-shadow: 0 0 0 4px rgba(225, 29, 72, 0);
   }
 }
 
@@ -1078,9 +1078,9 @@ img {
   height: 8px;
   margin-top: 6px;
   border-radius: 2px;
-  background: linear-gradient(135deg, var(--primary), #60a5fa);
+  background: linear-gradient(135deg, var(--primary), #fb7185);
   transform: rotate(45deg);
-  box-shadow: 0 1px 3px rgba(37, 99, 235, 0.35);
+  box-shadow: 0 1px 3px rgba(225, 29, 72, 0.35);
 }
 
 .highlight-list {
@@ -1102,7 +1102,7 @@ img {
 .highlight:not(.open):hover,
 .highlight:focus-within {
   transform: translateY(-2px) scale(1.015);
-  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.12);
+  box-shadow: 0 10px 24px rgba(225, 29, 72, 0.12);
 }
 
 .highlight::before {
@@ -1113,20 +1113,20 @@ img {
   bottom: 12px;
   width: 4px;
   border-radius: 0 4px 4px 0;
-  background: linear-gradient(180deg, var(--primary), #60a5fa);
+  background: linear-gradient(180deg, var(--primary), #fb7185);
   opacity: 0;
   transform: scaleY(0.4);
   transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
 .highlight:hover {
-  border-color: #c7d7f7;
+  border-color: #fecdd3;
 }
 
 .highlight.open {
-  border-color: rgba(37, 99, 235, 0.4);
+  border-color: rgba(225, 29, 72, 0.4);
   background: #ffffff;
-  box-shadow: 0 10px 26px rgba(37, 99, 235, 0.12);
+  box-shadow: 0 10px 26px rgba(225, 29, 72, 0.12);
 }
 
 .highlight.open::before {
@@ -1229,7 +1229,7 @@ img {
 }
 
 .highlight:hover .toggle-btn {
-  border-color: #b9cdf5;
+  border-color: #fda4af;
   color: var(--primary);
 }
 
@@ -1332,7 +1332,7 @@ img {
 }
 
 .contact-card .icon-tile {
-  background: var(--primary, #2563eb);
+  background: var(--primary, #e11d48);
   color: #ffffff;
   margin-bottom: 10px;
 }
@@ -1374,7 +1374,7 @@ img {
   border-radius: 14px;
   background: var(--primary);
   color: #fff;
-  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.4);
+  box-shadow: 0 10px 24px rgba(225, 29, 72, 0.4);
   opacity: 0;
   visibility: hidden;
   transform: translateY(16px);
