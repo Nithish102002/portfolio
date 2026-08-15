@@ -1,0 +1,159 @@
+import { Component, AfterViewInit, ElementRef, inject, signal } from '@angular/core';
+import { IconComponent } from './icon.component';
+import { RevealDirective } from './reveal.directive';
+import { CountUpDirective } from './countup.directive';
+import { data } from './data';
+
+interface NavLink {
+  id: string;
+  label: string;
+}
+
+@Component({
+  selector: 'app-root',
+  imports: [IconComponent, RevealDirective, CountUpDirective],
+  templateUrl: './app.html',
+  styleUrl: './app.css',
+})
+export class App implements AfterViewInit {
+  protected readonly data = data;
+
+  protected readonly roles = ['Junior Software Developer'];
+
+  protected readonly navLinks: NavLink[] = [
+    { id: 'about', label: 'About' },
+    { id: 'skills', label: 'Skills' },
+    { id: 'experience', label: 'Experience' },
+    { id: 'education', label: 'Education' },
+    { id: 'contact', label: 'Contact' },
+  ];
+
+  protected readonly scrolled = signal(false);
+  protected readonly menuOpen = signal(false);
+  protected readonly profileOpen = signal(false);
+  protected readonly active = signal('home');
+  protected readonly progress = signal(0);
+  protected readonly showTop = signal(false);
+  protected readonly typed = signal('');
+  protected readonly openProject = signal(-1);
+  protected readonly tipX = signal<number | null>(null);
+
+  private readonly el = inject(ElementRef);
+  private readonly sectionIds = ['home', ...this.navLinks.map((link) => link.id)];
+  private typeTimer: number | undefined;
+
+  constructor() {
+    const onScroll = (): void => {
+      const scrollTop = window.scrollY;
+      const height = document.documentElement.scrollHeight - window.innerHeight;
+      this.progress.set(height > 0 ? Math.min(100, (scrollTop / height) * 100) : 0);
+      this.scrolled.set(scrollTop > 8);
+      this.showTop.set(scrollTop > 600);
+      this.updateActive();
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    document.addEventListener('click', (event) => {
+      if (this.profileOpen()) {
+        const target = event.target as Element | null;
+        if (!target || !target.closest('.profile-card, .avatar-btn')) {
+          this.profileOpen.set(false);
+        }
+      }
+    });
+    onScroll();
+  }
+
+  ngAfterViewInit(): void {
+    this.startTyping();
+  }
+
+  scrollTo(id: string): void {
+    this.menuOpen.set(false);
+    this.profileOpen.set(false);
+    this.active.set(id);
+    const section = document.getElementById(id);
+    if (section) {
+      section.querySelectorAll<HTMLElement>('.reveal:not(.revealed)').forEach((el) => {
+        el.style.transition = 'none';
+        el.classList.add('revealed');
+      });
+      section.scrollIntoView({ behavior: 'smooth' });
+      window.setTimeout(() => {
+        section.querySelectorAll<HTMLElement>('.reveal').forEach((el) => {
+          el.style.transition = '';
+        });
+      }, 120);
+    }
+  }
+
+  toggleProfile(): void {
+    this.menuOpen.set(false);
+    this.profileOpen.set(!this.profileOpen());
+  }
+
+  mailLink(): string {
+    const subject = 'Portfolio Contact Inquiry';
+    const body =
+      'Hi Nithish,\n\nI came across your portfolio and would like to get in touch with you.\n\n\nRegards,\n[Your Name]';
+    const mailto = `mailto:${data.profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    return 'https://mail.google.com/mail/?extsrc=mailto&url=' + encodeURIComponent(mailto);
+  }
+
+  toggleProject(index: number): void {
+    this.openProject.set(this.openProject() === index ? -1 : index);
+  }
+
+  onTipMove(event: MouseEvent): void {
+    const el = event.currentTarget as HTMLElement;
+    const rect = el.getBoundingClientRect();
+    this.tipX.set(Math.round(event.clientX - rect.left));
+  }
+
+  private startTyping(): void {
+    let roleIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
+    const type = (): void => {
+      const word = this.roles[roleIndex];
+      this.typed.set(word.slice(0, charIndex));
+      if (!deleting) {
+        charIndex += 1;
+        if (charIndex > word.length) {
+          deleting = true;
+          this.typeTimer = window.setTimeout(type, 1800);
+          return;
+        }
+        this.typeTimer = window.setTimeout(type, 65);
+      } else {
+        charIndex -= 1;
+        if (charIndex < 0) {
+          deleting = false;
+          roleIndex = (roleIndex + 1) % this.roles.length;
+          this.typeTimer = window.setTimeout(type, 450);
+          return;
+        }
+        this.typeTimer = window.setTimeout(type, 35);
+      }
+    };
+    this.typeTimer = window.setTimeout(type, 600);
+  }
+
+  private updateActive(): void {
+    const scrollY = window.scrollY;
+    const doc = document.documentElement;
+    if (window.innerHeight + scrollY >= doc.scrollHeight - 4) {
+      this.active.set(this.sectionIds[this.sectionIds.length - 1]);
+      return;
+    }
+    const offset = scrollY + 120;
+    let current = 'home';
+    for (const id of this.sectionIds) {
+      const el = document.getElementById(id);
+      if (el && el.offsetTop <= offset) {
+        current = id;
+      }
+    }
+    this.active.set(current);
+  }
+}

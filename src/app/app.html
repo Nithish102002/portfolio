@@ -1,0 +1,265 @@
+<div class="progress-bar" [style.width.%]="progress()"></div>
+
+<header class="nav" [class.nav-scrolled]="scrolled()">
+  <div class="container nav-inner">
+    <nav class="nav-links" [class.open]="menuOpen()">
+      @for (link of navLinks; track link.id) {
+        <a [class.active]="active() === link.id" (click)="scrollTo(link.id)">{{ link.label }}</a>
+      }
+    </nav>
+    <div class="brand-wrap">
+      <span class="brand-name">{{ data.profile.name }}</span>
+      <button class="avatar-btn" (click)="toggleProfile()" aria-label="Profile details">
+        <img [src]="data.profile.photo" alt="NITHISH BABU G" class="brand-avatar" />
+      </button>
+      @if (profileOpen()) {
+        <div class="profile-card">
+          <div class="profile-card-head">
+            <img [src]="data.profile.photo" alt="NITHISH BABU G" />
+            <div>
+              <strong>{{ data.profile.name }}</strong>
+              <span>{{ data.profile.role }}</span>
+            </div>
+          </div>
+          <a class="profile-line" [href]="mailLink()" target="_blank" rel="noopener">
+            <app-icon name="mail" /><span>{{ data.profile.email }}</span>
+          </a>
+          <a class="profile-line" [href]="'tel:' + data.profile.phone">
+            <app-icon name="phone" /><span>{{ data.profile.phone }}</span>
+          </a>
+          <span class="profile-line">
+            <app-icon name="pin" /><span>{{ data.profile.location }}</span>
+          </span>
+        </div>
+      }
+    </div>
+    <button class="menu-toggle" (click)="menuOpen.set(!menuOpen())" [attr.aria-expanded]="menuOpen()" aria-label="Toggle navigation">
+      @if (menuOpen()) {
+        <app-icon name="close" />
+      } @else {
+        <app-icon name="menu" />
+      }
+    </button>
+  </div>
+</header>
+
+<main>
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <p class="hero-eyebrow">Hello, I'm</p>
+        <h1 class="hero-name">{{ data.profile.name }}</h1>
+        <p class="hero-role">{{ typed() }}<span class="caret" aria-hidden="true"></span></p>
+        <p class="hero-brief">{{ data.profile.brief }}</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" (click)="scrollTo('experience')">My Experience</button>
+          <button class="btn btn-outline" (click)="scrollTo('contact')">Get in Touch</button>
+        </div>
+        @if (data.profile.github || data.profile.linkedin) {
+          <div class="hero-socials">
+            @if (data.profile.github) {
+              <a [href]="data.profile.github" target="_blank" rel="noopener" aria-label="GitHub">
+                <app-icon name="github" />
+              </a>
+            }
+            @if (data.profile.linkedin) {
+              <a [href]="data.profile.linkedin" target="_blank" rel="noopener" aria-label="LinkedIn">
+                <app-icon name="linkedin" />
+              </a>
+            }
+          </div>
+        }
+      </div>
+      <div class="hero-photo">
+        <div class="hero-photo-ring">
+          <img [src]="data.profile.photo" alt="NITHISH BABU G" />
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="hero-stats">
+        @for (stat of data.stats; track stat.label) {
+          <div class="stat">
+            <span class="stat-value" [appCountUp]="stat.value" [suffix]="stat.suffix">0</span>
+            <span class="stat-label">{{ stat.label }}</span>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="section">
+    <div class="container">
+      <h2 class="section-title reveal" appReveal>About Me</h2>
+      <div class="about-grid">
+        <div class="card about-card reveal" appReveal>
+          <div class="about-head">
+            <span class="icon-tile"><app-icon name="user" /></span>
+            <h3>Who I Am</h3>
+          </div>
+          <ul class="points about-points">
+            @for (point of data.profile.points; track point) {
+              <li>{{ point }}</li>
+            }
+          </ul>
+        </div>
+        <div class="about-list">
+          @for (item of data.highlights; track item.title; let i = $index) {
+            <div class="card about-item reveal" appReveal [style.transition-delay]="(i * 90) + 'ms'">
+              <span class="icon-tile icon-tile-soft"><app-icon [name]="item.icon" /></span>
+              <div>
+                <h3>{{ item.title }}</h3>
+                <p>{{ item.detail }}</p>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="section section-alt">
+    <div class="container">
+      <h2 class="section-title reveal" appReveal>Technical Skills</h2>
+      <div class="skills-grid">
+        @for (group of data.skills; track group.category; let i = $index) {
+          <div class="card skill-card reveal" appReveal [style.transition-delay]="(i * 80) + 'ms'">
+            <span class="icon-tile"><app-icon [name]="group.icon" /></span>
+            <h3 class="skill-category">{{ group.category }}</h3>
+            <div class="chip-wrap">
+              @for (item of group.items; track item) {
+                <span class="chip">{{ item }}</span>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" class="section">
+    <div class="container">
+      <h2 class="section-title reveal" appReveal>Work Experience</h2>
+      <div class="timeline">
+        @for (job of data.experience; track job.company + job.role; let i = $index) {
+          <article class="card timeline-card reveal" appReveal [style.transition-delay]="(i * 90) + 'ms'">
+            <div class="timeline-head">
+            <div class="timeline-title">
+              <a [href]="job.url" target="_blank" rel="noopener" class="job-logo-link" [attr.aria-label]="job.company">
+                <img [src]="job.logo" alt="" class="job-logo" />
+              </a>
+              <div>
+                <h3 class="timeline-role">{{ job.role }}</h3>
+                <p class="timeline-company">
+                  <a [href]="job.url" target="_blank" rel="noopener" class="company-link">{{ job.company }}</a>
+                </p>
+              </div>
+            </div>
+              <span class="period-badge" [class.current]="job.current">{{ job.period }}</span>
+            </div>
+            @if (job.points.length) {
+              <ul class="points">
+                @for (point of job.points; track point) {
+                  <li>{{ point }}</li>
+                }
+              </ul>
+            }
+            @if (job.highlights.length) {
+              <div class="highlight-list">
+                @for (project of job.highlights; track project.name; let i = $index) {
+                  <div class="highlight" [class.open]="openProject() === i">
+                    <button
+                      type="button"
+                      class="highlight-head"
+                      (click)="toggleProject(i)"
+                      (mousemove)="onTipMove($event)"
+                      [attr.aria-expanded]="openProject() === i"
+                    >
+                      <span class="tip" [style.left.px]="(tipX() ?? 0)">{{ openProject() === i ? 'Click to close' : 'Click to view' }}</span>
+                      <strong class="head-title">
+                        <img [src]="project.logo" alt="" class="project-logo" />
+                        <span>{{ project.name }}</span>
+                      </strong>
+                      <span class="head-right">
+                        <span class="period-muted">{{ project.period }}</span>
+                        <span class="toggle-btn">
+                          <app-icon name="chevron-down" class="chevron" />
+                        </span>
+                      </span>
+                    </button>
+                    <div class="highlight-body">
+                      <ul class="points">
+                        @for (point of project.points; track point) {
+                          <li>{{ point }}</li>
+                        }
+                      </ul>
+                    </div>
+                  </div>
+                }
+              </div>
+            }
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="education" class="section section-alt">
+    <div class="container">
+      <h2 class="section-title reveal" appReveal>Education</h2>
+      <div class="edu-grid">
+        @for (edu of data.education; track edu.degree; let i = $index) {
+          <div class="card edu-card reveal" appReveal [style.transition-delay]="(i * 90) + 'ms'">
+            <span class="icon-tile"><app-icon name="grad" /></span>
+            <div class="edu-row">
+              <h3 class="edu-degree">{{ edu.degree }}</h3>
+              <span class="chip">{{ edu.period }}</span>
+            </div>
+            <p class="edu-school">{{ edu.school }}</p>
+            <div class="edu-meta">
+              <span class="chip">{{ edu.score }}</span>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section section-alt">
+    <div class="container">
+      <h2 class="section-title reveal" appReveal>Get in Touch</h2>
+      <p class="section-sub reveal" appReveal>
+        Have a project in mind, an opportunity to discuss, or simply want to connect? Feel free to reach out. I'd be happy to hear from you.
+      </p>
+      <div class="contact-grid">
+        <a class="card contact-card reveal" appReveal [href]="mailLink()" target="_blank" rel="noopener">
+          <span class="icon-tile"><app-icon name="mail" /></span>
+          <h3>Email</h3>
+          <p>{{ data.profile.email }}</p>
+        </a>
+        <a class="card contact-card reveal" appReveal [href]="'tel:' + data.profile.phone">
+          <span class="icon-tile"><app-icon name="phone" /></span>
+          <h3>Phone</h3>
+          <p>{{ data.profile.phone }}</p>
+        </a>
+        <div class="card contact-card reveal" appReveal>
+          <span class="icon-tile"><app-icon name="pin" /></span>
+          <h3>Location</h3>
+          <p>{{ data.profile.location }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <p class="footer-brand">{{ data.profile.name }}</p>
+    <p class="footer-tag">{{ data.profile.role }} · Building reliable and scalable solutions</p>
+    <p class="footer-copy">© 2026 {{ data.profile.name }}. All rights reserved.</p>
+  </div>
+</footer>
+
+<button class="to-top" [class.show]="showTop()" (click)="scrollTo('home')" aria-label="Back to top">
+  <app-icon name="arrow-up" />
+</button>
