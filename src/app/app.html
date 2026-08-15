@@ -2,6 +2,13 @@
 
 <header class="nav" [class.nav-scrolled]="scrolled()">
   <div class="container nav-inner">
+    <button class="menu-toggle" (click)="menuOpen.set(!menuOpen())" [attr.aria-expanded]="menuOpen()" aria-label="Toggle navigation">
+      @if (menuOpen()) {
+        <app-icon name="close" />
+      } @else {
+        <app-icon name="menu" />
+      }
+    </button>
     <nav class="nav-links" [class.open]="menuOpen()">
       @for (link of navLinks; track link.id) {
         <a [class.active]="active() === link.id" (click)="scrollTo(link.id)">{{ link.label }}</a>
@@ -22,24 +29,21 @@
             </div>
           </div>
           <a class="profile-line" [href]="mailLink()" target="_blank" rel="noopener">
-            <app-icon name="mail" /><span>{{ data.profile.email }}</span>
+            <span class="icon"><app-icon name="mail" /></span><span>{{ data.profile.email }}</span>
           </a>
           <a class="profile-line" [href]="'tel:' + data.profile.phone">
-            <app-icon name="phone" /><span>{{ data.profile.phone }}</span>
+            <span class="icon"><app-icon name="phone" /></span><span>{{ data.profile.phone }}</span>
           </a>
           <span class="profile-line">
-            <app-icon name="pin" /><span>{{ data.profile.location }}</span>
+            <span class="icon"><app-icon name="pin" /></span><span>{{ data.profile.location }}</span>
           </span>
+          <div class="profile-status">
+            <span class="status-dot"></span>
+            <span>Open to Opportunities</span>
+          </div>
         </div>
       }
     </div>
-    <button class="menu-toggle" (click)="menuOpen.set(!menuOpen())" [attr.aria-expanded]="menuOpen()" aria-label="Toggle navigation">
-      @if (menuOpen()) {
-        <app-icon name="close" />
-      } @else {
-        <app-icon name="menu" />
-      }
-    </button>
   </div>
 </header>
 
@@ -127,8 +131,11 @@
             <span class="icon-tile"><app-icon [name]="group.icon" /></span>
             <h3 class="skill-category">{{ group.category }}</h3>
             <div class="chip-wrap">
-              @for (item of group.items; track item) {
-                <span class="chip">{{ item }}</span>
+              @for (item of group.items; track item.name) {
+                <span class="chip">
+                  <img class="chip-logo" [src]="item.logo" [alt]="item.name" />
+                  {{ item.name }}
+                </span>
               }
             </div>
           </div>

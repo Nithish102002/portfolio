@@ -44,6 +44,7 @@ export const ICONS: Record<string, string> = {
   ),
   'arrow-up': svg('<line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/>'),
   'chevron-down': svg('<polyline points="6 9 12 15 18 9"/>'),
+  'chevron-right': svg('<polyline points="9 18 15 12 9 6"/>'),
   user: svg(
     '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>'
   ),

@@ -20,10 +20,7 @@ export class RevealDirective implements AfterViewInit {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            target.classList.add('revealed');
-            observer.unobserve(target);
-          }
+          target.classList.toggle('revealed', entry.isIntersecting);
         });
       },
       { threshold: 0.12 }

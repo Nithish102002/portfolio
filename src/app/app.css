@@ -40,7 +40,7 @@ h6 {
 .about-item p,
 .highlight p,
 .section-sub {
-  text-align: justify;
+  text-align: left;
 }
 
 section {
@@ -118,6 +118,7 @@ img {
 }
 
 .avatar-btn {
+  position: relative;
   display: inline-flex;
   padding: 0;
   border: none;
@@ -192,11 +193,11 @@ img {
   top: calc(100% + 14px);
   right: 0;
   width: 300px;
-  padding: 18px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  box-shadow: var(--shadow-md);
+  padding: 20px 18px 18px;
+  background: linear-gradient(180deg, #ffffff 0%, #f4f8ff 100%);
+  border: 1px solid #dbe7fb;
+  border-radius: 18px;
+  box-shadow: 0 18px 40px -10px rgba(37, 99, 235, 0.35);
   z-index: 80;
   display: flex;
   flex-direction: column;
@@ -204,12 +205,16 @@ img {
   animation: rise 0.3s var(--ease) both;
 }
 
+.profile-card::before {
+  content: none;
+}
+
 .profile-card-head {
   display: flex;
   align-items: center;
   gap: 12px;
   padding-bottom: 12px;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
   border-bottom: 1.5px solid var(--primary);
 }
 
@@ -219,6 +224,7 @@ img {
   border-radius: 50%;
   object-fit: cover;
   border: 2px solid var(--primary-soft);
+  flex: none;
 }
 
 .profile-card-head strong {
@@ -255,6 +261,39 @@ img {
 .profile-line:hover {
   color: var(--primary);
   background: var(--primary-soft);
+}
+
+.profile-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.5);
+  animation: statusPulse 1.8s ease-out infinite;
+}
+
+@keyframes statusPulse {
+  70% {
+    box-shadow: 0 0 0 7px rgba(34, 197, 94, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+  }
 }
 
 /* ---------- Hero ---------- */
@@ -877,7 +916,9 @@ img {
 }
 
 .chip {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   padding: 6px 14px;
   border-radius: 999px;
   background: var(--primary-soft);
@@ -885,6 +926,14 @@ img {
   font-size: 13px;
   font-weight: 600;
   transition: transform 0.2s var(--ease), background 0.2s ease;
+}
+
+.chip-logo {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  object-fit: contain;
+  mix-blend-mode: multiply;
 }
 
 .chip:hover {
@@ -1033,7 +1082,7 @@ img {
   gap: 10px;
   color: var(--text-soft);
   font-size: 14.5px;
-  text-align: justify;
+  text-align: left;
 }
 
 .points li::before {
@@ -1513,8 +1562,22 @@ img {
     font-size: 17px;
   }
 
+  .about-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
   .about-item {
-    padding: 18px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 16px;
+  }
+
+  .about-item .icon-tile {
+    width: 44px;
+    height: 44px;
   }
 
   .btn {
@@ -1641,6 +1704,10 @@ img {
 
   .about-points {
     gap: 10px;
+  }
+
+  .about-list {
+    grid-template-columns: 1fr;
   }
 
   .contact-card p {

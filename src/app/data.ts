@@ -1,7 +1,7 @@
 export interface SkillGroup {
   category: string;
   icon: 'code' | 'server' | 'database';
-  items: string[];
+  items: { name: string; logo: string }[];
 }
 
 export interface ExperiencePoint {
@@ -56,7 +56,6 @@ export const data = {
       'Experience in Angular for building responsive and interactive web applications.',
       'Strong understanding of backend development, REST APIs, database integration, and secure application design.',
       'Skilled in SQL and PL/SQL, including optimized queries, stored procedures, functions, and triggers.',
-      'Experience contributing to digital onboarding and KYC platforms, a JWT-based Access Manager microservice, and a Microfinance Loan Management System for managing the end-to-end loan process.',
       'Passionate about continuous learning, problem-solving, and delivering reliable, high-quality software solutions.',
     ],
     email: 'nithishbabu102002@gmail.com',
@@ -97,17 +96,23 @@ export const data = {
     {
       category: 'Front-End',
       icon: 'code',
-      items: ['Angular'],
+      items: [{ name: 'Angular', logo: 'logos/angular.ico' }],
     },
     {
       category: 'Back-End',
       icon: 'server',
-      items: ['Java', 'Spring Boot'],
+      items: [
+        { name: 'Java', logo: 'logos/java.png' },
+        { name: 'Spring Boot', logo: 'logos/springboot.jpeg' },
+      ],
     },
     {
       category: 'Database',
       icon: 'database',
-      items: ['SQL', 'PL/SQL'],
+      items: [
+        { name: 'SQL', logo: 'logos/sql.png' },
+        { name: 'PL/SQL', logo: 'logos/plsql.png' },
+      ],
     },
   ] as SkillGroup[],
   experience: [

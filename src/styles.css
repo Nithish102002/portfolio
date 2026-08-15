@@ -23,3 +23,23 @@ body {
   margin: 0;
   padding: 0;
 }
+
+*,
+*::before,
+*::after {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+a,
+button,
+.avatar-btn {
+  outline: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+.avatar-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
