@@ -1558,6 +1558,15 @@ img {
     font-size: 15px;
   }
 
+  .hero-brief,
+  .about-text,
+  .about-item p,
+  .highlight p,
+  .section-sub,
+  .points li {
+    text-align: justify;
+  }
+
   .about-head h3 {
     font-size: 17px;
   }
