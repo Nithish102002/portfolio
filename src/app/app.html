@@ -150,63 +150,75 @@
     <div class="container">
       <h2 class="section-title reveal" appReveal>Work Experience</h2>
       <div class="timeline">
-        @for (job of data.experience; track job.company + job.role; let i = $index) {
-          <article class="card timeline-card reveal" appReveal="left" [style.transition-delay]="(i * 90) + 'ms'">
-            <div class="timeline-head">
-            <div class="timeline-title">
-              <a [href]="job.url" target="_blank" rel="noopener" class="job-logo-link" [attr.aria-label]="job.company">
-                <img [src]="job.logo" alt="" class="job-logo" />
+        @for (org of data.organizations; track org.company; let i = $index) {
+          <article class="card timeline-card org-card reveal" appReveal="left" [style.transition-delay]="(i * 90) + 'ms'">
+            <!-- Organization Header -->
+            <div class="org-head">
+              <a [href]="org.url" target="_blank" rel="noopener" class="org-logo-link" [attr.aria-label]="org.company">
+                <img [src]="org.logo" [alt]="org.company" class="org-logo" />
               </a>
-              <div>
-                <h3 class="timeline-role">{{ job.role }}</h3>
-                <p class="timeline-company">
-                  <a [href]="job.url" target="_blank" rel="noopener" class="company-link">{{ job.company }}</a>
-                </p>
-              </div>
+              <h3 class="org-company-name">
+                <a [href]="org.url" target="_blank" rel="noopener" class="company-link">{{ org.company }}</a>
+              </h3>
             </div>
-              <span class="period-badge" [class.current]="job.current">{{ job.period }}</span>
-            </div>
-            @if (job.points.length) {
-              <ul class="points">
-                @for (point of job.points; track point) {
-                  <li>{{ point }}</li>
-                }
-              </ul>
-            }
-            @if (job.highlights.length) {
-              <div class="highlight-list">
-                @for (project of job.highlights; track project.name; let i = $index) {
-                  <div class="highlight" [class.open]="openProject() === i">
-                    <button
-                      type="button"
-                      class="highlight-head"
-                      (click)="toggleProject(i)"
-                      (mousemove)="onTipMove($event)"
-                      [attr.aria-expanded]="openProject() === i"
-                    >
-                      <span class="tip" [style.left.px]="(tipX() ?? 0)">{{ openProject() === i ? 'Click to close' : 'Click to view' }}</span>
-                      <strong class="head-title">
-                        <img [src]="project.logo" alt="" class="project-logo" />
-                        <span>{{ project.name }}</span>
-                      </strong>
-                      <span class="head-right">
-                        <span class="period-muted">{{ project.period }}</span>
-                        <span class="toggle-btn">
-                          <app-icon name="chevron-down" class="chevron" />
-                        </span>
-                      </span>
-                    </button>
-                    <div class="highlight-body">
-                      <ul class="points">
-                        @for (point of project.points; track point) {
-                          <li>{{ point }}</li>
-                        }
-                      </ul>
+
+            <!-- Roles inside Organization Card -->
+            <div class="org-roles-list">
+              @for (role of org.roles; track role.title; let rIndex = $index) {
+                <div class="org-role-item">
+                  <span class="role-pointer-dot"></span>
+                  <div class="org-role-head">
+                    <div class="org-role-info">
+                      <h4 class="org-role-title">{{ role.title }}</h4>
                     </div>
+                    <span class="period-badge" [class.current]="role.current">{{ role.period }}</span>
                   </div>
-                }
-              </div>
-            }
+
+                  @if (role.points.length) {
+                    <ul class="points org-role-points">
+                      @for (point of role.points; track point) {
+                        <li>{{ point }}</li>
+                      }
+                    </ul>
+                  }
+
+                  @if (role.highlights.length) {
+                    <div class="highlight-list">
+                      @for (project of role.highlights; track project.name; let pIndex = $index) {
+                        <div class="highlight" [class.open]="openProject() === pIndex">
+                          <button
+                            type="button"
+                            class="highlight-head"
+                            (click)="toggleProject(pIndex)"
+                            (mousemove)="onTipMove($event)"
+                            [attr.aria-expanded]="openProject() === pIndex"
+                          >
+                            <span class="tip" [style.left.px]="(tipX() ?? 0)">{{ openProject() === pIndex ? 'Click to close' : 'Click to view' }}</span>
+                            <strong class="head-title">
+                              <img [src]="project.logo" alt="" class="project-logo" />
+                              <span>{{ project.name }}</span>
+                            </strong>
+                            <span class="head-right">
+                              <span class="period-muted">{{ project.period }}</span>
+                              <span class="toggle-btn">
+                                <app-icon name="chevron-down" class="chevron" />
+                              </span>
+                            </span>
+                          </button>
+                          <div class="highlight-body">
+                            <ul class="points">
+                              @for (point of project.points; track point) {
+                                <li>{{ point }}</li>
+                              }
+                            </ul>
+                          </div>
+                        </div>
+                      }
+                    </div>
+                  }
+                </div>
+              }
+            </div>
           </article>
         }
       </div>
