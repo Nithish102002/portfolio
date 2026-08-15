@@ -1091,7 +1091,7 @@ img {
 
 .highlight {
   position: relative;
-  background: var(--bg);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 14px;
   padding: 16px 18px;
@@ -1124,7 +1124,7 @@ img {
 
 .highlight.open {
   border-color: rgba(37, 99, 235, 0.4);
-  background: linear-gradient(180deg, #ffffff, #f2f7ff);
+  background: #ffffff;
   box-shadow: 0 10px 26px rgba(37, 99, 235, 0.12);
 }
 
