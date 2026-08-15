@@ -1326,6 +1326,10 @@ img {
 
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
+  .container {
+    padding: 0 20px;
+  }
+
   .hero-grid {
     grid-template-columns: 1fr;
     text-align: center;
@@ -1348,6 +1352,18 @@ img {
 }
 
 @media (max-width: 760px) {
+  .nav-inner {
+    gap: 12px;
+  }
+
+  .brand-name {
+    font-size: 13.5px;
+  }
+
+  .profile-card {
+    width: min(300px, calc(100vw - 20px));
+  }
+
   .nav-links {
     position: absolute;
     top: 64px;
@@ -1385,7 +1401,15 @@ img {
   }
 
   .hero {
-    padding: 48px 0 56px;
+    padding: 44px 0 52px;
+  }
+
+  .hero-name {
+    font-size: clamp(30px, 8vw, 40px);
+  }
+
+  .hero-brief {
+    font-size: 15px;
   }
 
   .hero-stats {
@@ -1399,12 +1423,61 @@ img {
   }
 
   .hero-photo-ring {
-    width: 220px;
-    height: 220px;
+    width: 200px;
+    height: 200px;
   }
 
   .section {
-    padding: 52px 0;
+    padding: 48px 0;
+  }
+
+  .section-title {
+    font-size: 25px;
+    margin-bottom: 28px;
+  }
+
+  .about-text {
+    font-size: 15px;
+  }
+
+  .about-head h3 {
+    font-size: 17px;
+  }
+
+  .about-item {
+    padding: 18px;
+  }
+
+  .btn {
+    padding: 12px 20px;
+    font-size: 14.5px;
+  }
+
+  .timeline-card {
+    padding-left: 40px;
+  }
+
+  .timeline-title .job-logo-link .job-logo {
+    width: 46px;
+    height: 46px;
+  }
+
+  .timeline-role {
+    font-size: 17px;
+  }
+
+  .period-badge,
+  .period-muted {
+    font-size: 12px;
+  }
+
+  .highlight {
+    padding: 14px;
+  }
+
+  .project-logo {
+    width: 36px;
+    height: 36px;
   }
 
   .to-top {
@@ -1412,6 +1485,108 @@ img {
     bottom: 16px;
     width: 44px;
     height: 44px;
+  }
+
+  .footer {
+    min-height: auto;
+    padding: 22px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 14px;
+  }
+
+  .nav-inner {
+    gap: 8px;
+  }
+
+  .brand-name {
+    font-size: 12px;
+  }
+
+  .brand-avatar {
+    width: 40px;
+    height: 40px;
+  }
+
+  .menu-toggle {
+    width: 38px;
+    height: 38px;
+  }
+
+  .hero {
+    padding: 38px 0 46px;
+  }
+
+  .hero-name {
+    font-size: clamp(26px, 8.5vw, 32px);
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .hero-photo-ring {
+    width: 180px;
+    height: 180px;
+  }
+
+  .hero-stats {
+    gap: 10px;
+  }
+
+  .stat {
+    padding: 16px 8px;
+  }
+
+  .stat-value {
+    font-size: 22px;
+  }
+
+  .section {
+    padding: 42px 0;
+  }
+
+  .section-title {
+    font-size: 22px;
+  }
+
+  .highlight-head {
+    gap: 10px;
+  }
+
+  .highlight-head strong {
+    font-size: 14px;
+  }
+
+  .period-muted {
+    padding: 3px 10px;
+  }
+
+  .about-points {
+    gap: 10px;
+  }
+
+  .contact-card p {
+    font-size: 13px;
+  }
+
+  .footer-tag {
+    font-size: 12.5px;
+  }
+}
+
+/* ---------- Touch devices: no hover tooltip ---------- */
+@media (hover: none) {
+  .highlight-head .tip {
+    display: none;
   }
 }
 
