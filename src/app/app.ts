@@ -54,11 +54,9 @@ export class App implements AfterViewInit {
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     document.addEventListener('click', (event) => {
-      if (this.profileOpen()) {
-        const target = event.target as Element | null;
-        if (!target || !target.closest('.profile-card, .avatar-btn')) {
-          this.profileOpen.set(false);
-        }
+      const target = event.target as Element | null;
+      if (this.profileOpen() && target && !target.closest('.profile-card, .avatar-btn')) {
+        this.profileOpen.set(false);
       }
     });
     onScroll();
