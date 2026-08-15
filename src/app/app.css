@@ -26,8 +26,9 @@ h6 {
 .about-text,
 .about-item p,
 .highlight p,
-.section-sub {
-  text-align: left;
+.section-sub,
+.points li {
+  text-align: justify;
 }
 
 section {
@@ -1067,7 +1068,7 @@ img {
   gap: 10px;
   color: var(--text-soft);
   font-size: 14.5px;
-  text-align: left;
+  text-align: justify;
 }
 
 .points li::before {
