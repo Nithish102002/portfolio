@@ -52,12 +52,12 @@ export const data = {
     summary:
       'Motivated software developer with hands-on experience in Java, Spring Boot, Microservices, SQL, and PL/SQL through enterprise application development. Strong knowledge of backend development, REST APIs, database integration, and secure application design. Eager to contribute technical skills, continuously learn, and deliver high-quality software solutions.',
     points: [
-      'Enterprise app development with Java, Spring Boot, and Microservices.',
-      'Building responsive and interactive web applications with Angular.',
-      'Backend development, REST APIs, database integration, and secure application design.',
-      'SQL and PL/SQL with optimized queries, stored procedures, functions, and triggers.',
-      'Contributed to a KYC onboarding platform, a JWT-based Access Manager, and a Microfinance Loan Management System.',
-      'Committed to continuous learning and delivering reliable, high-quality software solutions.',
+      'Hands-on experience in Java, Spring Boot, and Microservices through enterprise application development.',
+      'Experience in Angular for building responsive and interactive web applications.',
+      'Strong understanding of backend development, REST APIs, database integration, and secure application design.',
+      'Skilled in SQL and PL/SQL, including optimized queries, stored procedures, functions, and triggers.',
+      'Experience contributing to digital onboarding and KYC platforms, a JWT-based Access Manager microservice, and a Microfinance Loan Management System for managing the end-to-end loan process.',
+      'Passionate about continuous learning, problem-solving, and delivering reliable, high-quality software solutions.',
     ],
     email: 'nithishbabu102002@gmail.com',
     phone: '+91 9994273471',
@@ -175,7 +175,7 @@ export const data = {
       degree: 'Bachelor of Technology in Information Technology',
       school: 'University College of Engineering, BIT Campus, Trichy',
       score: 'CGPA : 7.99',
-      period: '2020 - 2024',
+      period: 'Nov 2020 – Jun 2024',
     },
   ] as EducationEntry[],
 };

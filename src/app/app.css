@@ -661,13 +661,82 @@ img {
 /* ---------- Scroll reveal ---------- */
 .reveal {
   opacity: 0;
-  transform: translateY(28px);
+  will-change: opacity, transform;
   transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+}
+
+.reveal-up {
+  transform: translateY(30px);
+}
+
+.reveal-left {
+  transform: translateX(-38px);
+}
+
+.reveal-right {
+  transform: translateX(38px);
+}
+
+.reveal-zoom {
+  transform: scale(0.92);
 }
 
 .reveal.revealed {
   opacity: 1;
   transform: none;
+}
+
+/* ---------- Animated hero name ---------- */
+.hero-name {
+  background: linear-gradient(100deg, #0f172a 20%, var(--primary) 50%, #0f172a 80%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: rise 0.6s 0.1s var(--ease) both, textSheen 6s ease-in-out infinite;
+}
+
+@keyframes textSheen {
+  0%,
+  100% {
+    background-position: 0% center;
+  }
+  50% {
+    background-position: 100% center;
+  }
+}
+
+/* ---------- Timeline hover lift ---------- */
+.timeline-card {
+  transition: transform 0.35s var(--ease), box-shadow 0.35s ease, border-color 0.3s ease;
+}
+
+.timeline-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: #c7d7f7;
+}
+
+/* ---------- Accordion body fade ---------- */
+.highlight-body .points {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.45s var(--ease) 0.08s, transform 0.45s var(--ease) 0.08s;
+}
+
+.highlight.open .highlight-body .points {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Chip scale on hover ---------- */
+.chip {
+  transition: transform 0.2s var(--ease), background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chip:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.18);
 }
 
 /* ---------- Icon tiles ---------- */

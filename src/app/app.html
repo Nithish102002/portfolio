@@ -92,7 +92,7 @@
     <div class="container">
       <h2 class="section-title reveal" appReveal>About Me</h2>
       <div class="about-grid">
-        <div class="card about-card reveal" appReveal>
+        <div class="card about-card reveal" appReveal="left">
           <div class="about-head">
             <span class="icon-tile"><app-icon name="user" /></span>
             <h3>Who I Am</h3>
@@ -105,7 +105,7 @@
         </div>
         <div class="about-list">
           @for (item of data.highlights; track item.title; let i = $index) {
-            <div class="card about-item reveal" appReveal [style.transition-delay]="(i * 90) + 'ms'">
+            <div class="card about-item reveal" appReveal="right" [style.transition-delay]="(i * 90) + 'ms'">
               <span class="icon-tile icon-tile-soft"><app-icon [name]="item.icon" /></span>
               <div>
                 <h3>{{ item.title }}</h3>
@@ -123,7 +123,7 @@
       <h2 class="section-title reveal" appReveal>Technical Skills</h2>
       <div class="skills-grid">
         @for (group of data.skills; track group.category; let i = $index) {
-          <div class="card skill-card reveal" appReveal [style.transition-delay]="(i * 80) + 'ms'">
+          <div class="card skill-card reveal" appReveal="zoom" [style.transition-delay]="(i * 80) + 'ms'">
             <span class="icon-tile"><app-icon [name]="group.icon" /></span>
             <h3 class="skill-category">{{ group.category }}</h3>
             <div class="chip-wrap">
@@ -142,7 +142,7 @@
       <h2 class="section-title reveal" appReveal>Work Experience</h2>
       <div class="timeline">
         @for (job of data.experience; track job.company + job.role; let i = $index) {
-          <article class="card timeline-card reveal" appReveal [style.transition-delay]="(i * 90) + 'ms'">
+          <article class="card timeline-card reveal" appReveal="left" [style.transition-delay]="(i * 90) + 'ms'">
             <div class="timeline-head">
             <div class="timeline-title">
               <a [href]="job.url" target="_blank" rel="noopener" class="job-logo-link" [attr.aria-label]="job.company">
@@ -209,7 +209,7 @@
       <h2 class="section-title reveal" appReveal>Education</h2>
       <div class="edu-grid">
         @for (edu of data.education; track edu.degree; let i = $index) {
-          <div class="card edu-card reveal" appReveal [style.transition-delay]="(i * 90) + 'ms'">
+          <div class="card edu-card reveal" appReveal="zoom" [style.transition-delay]="(i * 90) + 'ms'">
             <span class="icon-tile"><app-icon name="grad" /></span>
             <div class="edu-row">
               <h3 class="edu-degree">{{ edu.degree }}</h3>
@@ -232,17 +232,17 @@
         Have a project in mind, an opportunity to discuss, or simply want to connect? Feel free to reach out. I'd be happy to hear from you.
       </p>
       <div class="contact-grid">
-        <a class="card contact-card reveal" appReveal [href]="mailLink()" target="_blank" rel="noopener">
+        <a class="card contact-card reveal" appReveal="zoom" [href]="mailLink()" target="_blank" rel="noopener">
           <span class="icon-tile"><app-icon name="mail" /></span>
           <h3>Email</h3>
           <p>{{ data.profile.email }}</p>
         </a>
-        <a class="card contact-card reveal" appReveal [href]="'tel:' + data.profile.phone">
+        <a class="card contact-card reveal" appReveal="zoom" [style.transition-delay]="'120ms'" [href]="'tel:' + data.profile.phone">
           <span class="icon-tile"><app-icon name="phone" /></span>
           <h3>Phone</h3>
           <p>{{ data.profile.phone }}</p>
         </a>
-        <div class="card contact-card reveal" appReveal>
+        <div class="card contact-card reveal" appReveal="zoom" [style.transition-delay]="'240ms'">
           <span class="icon-tile"><app-icon name="pin" /></span>
           <h3>Location</h3>
           <p>{{ data.profile.location }}</p>

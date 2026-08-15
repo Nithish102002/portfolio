@@ -1,13 +1,18 @@
-import { Directive, ElementRef, AfterViewInit } from '@angular/core';
+import { Directive, ElementRef, AfterViewInit, Input } from '@angular/core';
+
+type RevealVariant = 'up' | 'left' | 'right' | 'zoom';
 
 @Directive({
   selector: '[appReveal]',
 })
 export class RevealDirective implements AfterViewInit {
+  @Input('appReveal') variant: RevealVariant | '' = 'up';
+
   constructor(private readonly el: ElementRef<HTMLElement>) {}
 
   ngAfterViewInit(): void {
     const target = this.el.nativeElement;
+    target.classList.add(`reveal-${this.variant || 'up'}`);
     if (typeof IntersectionObserver === 'undefined') {
       target.classList.add('revealed');
       return;
