@@ -1710,8 +1710,27 @@ img {
     font-size: 14.5px;
   }
 
-  .timeline-card {
-    padding-left: 40px;
+  .timeline-card.org-card {
+    padding: 20px 16px;
+  }
+
+  .org-roles-list {
+    padding-left: 20px;
+    gap: 24px;
+  }
+
+  .org-roles-list::before {
+    left: 4px;
+    top: 10px;
+    bottom: 10px;
+  }
+
+  .role-pointer-dot {
+    left: -20px;
+    top: 6px;
+    width: 10px;
+    height: 10px;
+    border-width: 2px;
   }
 
   .timeline-title .job-logo-link .job-logo {
@@ -1745,8 +1764,15 @@ img {
   }
 
   .footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
     min-height: auto;
-    padding: 22px 0;
+    padding: 28px 16px;
+    background: #0f172a;
+    color: #94a3b8;
+    box-sizing: border-box;
   }
 }
 
