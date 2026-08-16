@@ -61,7 +61,7 @@ export const data = {
     name: 'NITHISH BABU G',
     initials: 'NB',
     photo: 'profile.jpg',
-    role: 'Junior Software Developer',
+    role: 'Software Developer',
     brief:
       'I build reliable and scalable enterprise applications using Java, Spring Boot, Angular, REST APIs, and SQL, with hands-on experience in backend development, security, and application integration.',
     summary:
