@@ -73,6 +73,8 @@ export const data = {
       'Detail-oriented problem solver with a focus on quality, performance, and continuous improvement.',
       'Committed to continuous learning, adapting to new technologies, and taking on challenging development opportunities.',
     ],
+    focus:
+      'Currently focused on backend engineering for enterprise products — building secure, scalable services with Java and Spring Boot, integrating distributed systems and external APIs, and designing efficient, optimized database solutions.',
     email: 'nithishbabu102002@gmail.com',
     phone: '+91 9994273471',
     location: 'Salem, Tamil Nadu, India',
