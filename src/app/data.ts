@@ -73,8 +73,6 @@ export const data = {
       'Detail-oriented problem solver with a focus on quality, performance, and continuous improvement.',
       'Committed to continuous learning, adapting to new technologies, and taking on challenging development opportunities.',
     ],
-    focus:
-      'Currently working on Access Manager — a centralized user, role, and product-access management platform built with Java and Spring Boot.',
     email: 'nithishbabu102002@gmail.com',
     phone: '+91 9994273471',
     location: 'Salem, Tamil Nadu, India',
