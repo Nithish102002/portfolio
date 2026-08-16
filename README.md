@@ -26,4 +26,4 @@ npm run build    # production build -> dist/portfolio/browser
 
 ## Live Site
 
-Deployed via GitHub Pages from the `gh-pages` branch (or Pages deployment from `main`).
+Deployed via GitHub Pages from the `main` branch.
