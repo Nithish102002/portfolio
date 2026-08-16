@@ -67,7 +67,8 @@ export const data = {
     summary:
       'Motivated software developer with hands-on experience in Java, Spring Boot, Microservices, SQL, and PL/SQL through enterprise application development. Strong knowledge of backend development, REST APIs, database integration, and secure application design. Eager to contribute technical skills, continuously learn, and deliver high-quality software solutions.',
     about: [
-      'Software Developer experienced in building enterprise applications and solving real-world business requirements. Strong focus on clean, maintainable, reliable, and efficient software solutions.',
+      'Software Developer experienced in building enterprise applications and solving real-world business requirements.',
+      'Strong focus on clean, maintainable, reliable, and efficient software solutions.',
       'Skilled in understanding complex requirements and translating them into practical application workflows.',
       'Detail-oriented problem solver with a focus on quality, performance, and continuous improvement.',
       'Committed to continuous learning, adapting to new technologies, and taking on challenging development opportunities.',
