@@ -63,15 +63,13 @@ export const data = {
     photo: 'profile.jpg',
     role: 'Software Developer',
     brief:
-      'I build reliable and scalable enterprise applications using Java, Spring Boot, Angular, REST APIs, and SQL, with hands-on experience in backend development, security, and application integration.',
+      'I build secure, scalable, and reliable enterprise applications using Java, Spring Boot, Angular, REST APIs, and SQL, with hands-on experience in backend development, microservices, system integration, and application security.',
     summary:
       'Motivated software developer with hands-on experience in Java, Spring Boot, Microservices, SQL, and PL/SQL through enterprise application development. Strong knowledge of backend development, REST APIs, database integration, and secure application design. Eager to contribute technical skills, continuously learn, and deliver high-quality software solutions.',
     points: [
-      'Hands-on experience in Java, Spring Boot, and Microservices through enterprise application development.',
-      'Experience in Angular for developing responsive and interactive web applications.',
-      'Strong understanding of backend development, REST APIs, database integration, and application security.',
-      'Skilled in SQL and PL/SQL, including optimized queries, stored procedures, functions, and triggers.',
-      'Experienced in implementing authentication, authorization, JWT, and role-based access control (RBAC).',
+      'I’m a Software Developer with hands-on experience building enterprise applications and independently deployable services using Java and Spring Boot.',
+      'My experience includes developing REST APIs, integrating distributed systems, designing database-driven solutions, and implementing secure authentication and authorization using JWT, Spring Security, and role-based access control.',
+      'I enjoy solving real-world business problems by building maintainable, scalable, and reliable software, with a strong focus on backend engineering, system integration, security, and database development.',
     ],
     email: 'nithishbabu102002@gmail.com',
     phone: '+91 9994273471',
