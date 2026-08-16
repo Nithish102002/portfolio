@@ -86,11 +86,6 @@ export const data = {
       detail: 'Building reliable, scalable applications with clean architecture and maintainable code.',
     },
     {
-      icon: 'target',
-      title: 'REST APIs',
-      detail: 'Designing and integrating secure, reliable REST APIs for seamless communication between systems.',
-    },
-    {
       icon: 'shield',
       title: 'Secure Design',
       detail: 'Applying authentication, authorization, RBAC, and protection against common vulnerabilities.',

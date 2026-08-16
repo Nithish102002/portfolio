@@ -816,9 +816,13 @@ main {
 /* ---------- About ---------- */
 .about-grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: 1fr 1fr;
   gap: 24px;
   align-items: stretch;
+}
+
+#about {
+  padding-bottom: 44px;
 }
 
 .about-head {
