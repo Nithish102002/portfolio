@@ -75,8 +75,10 @@ img {
 
 /* ---------- Navbar ---------- */
 .nav {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 50;
   background: var(--nav-bg, rgba(255, 255, 255, 0.86));
   backdrop-filter: blur(12px);
@@ -87,6 +89,10 @@ img {
 .nav.nav-scrolled {
   border-color: var(--border);
   box-shadow: 0 2px 16px rgba(15, 23, 42, 0.06);
+}
+
+main {
+  padding-top: 64px;
 }
 
 .nav-inner {
@@ -652,7 +658,7 @@ img {
 .section-title {
   margin: 0 0 36px;
   font-size: 30px;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.5px;
 }
 

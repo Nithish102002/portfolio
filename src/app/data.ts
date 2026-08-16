@@ -155,7 +155,7 @@ export const data = {
       points: [],
       highlights: [
         {
-          name: 'Digital Onboarding & KYC Renewal Platform',
+          name: 'Abu Dhabi Islamic Bank (ADIB) — Digital Onboarding & KYC Renewal Platform',
           period: 'Oct 2025 – Feb 2026',
           logo: 'logos/ADIB.png',
           points: [
@@ -170,10 +170,10 @@ export const data = {
           period: 'Mar 2026 – Present',
           logo: 'logos/AccessManager.png',
           points: [
-            'Developed an Access Manager module for authentication, JWT generation and validation, role-based authorization, and centralized security.',
-            'Implemented secure login, user management, role management, and access control.',
-            'Enforced role-based and endpoint-level authorization with Spring Security.',
-            'Managed token refresh, expiry, and lifecycle to protect user sessions.',
+                'Developed a centralized Access Manager for client organizations, product mapping, user onboarding, and access management across multiple enterprise products.',
+            'Implemented centralized user and role management, with product-based access and dynamic menus driven by assigned roles and permissions.',
+            'Implemented JWT authentication and Spring Security authorization, exposing authentication APIs consumed by other products through WebClient, with centralized user identity management.',
+            'Implemented password management, automated email notifications, audit logs, operational logs, exception logs, and login history for security and traceability.',
           ],
         },
       ],
@@ -202,7 +202,7 @@ export const data = {
           points: [],
           highlights: [
             {
-              name: 'Digital Onboarding & KYC Renewal Platform',
+              name: 'Abu Dhabi Islamic Bank (ADIB) — Digital Onboarding & KYC Renewal Platform',
               period: 'Oct 2025 – Feb 2026',
               logo: 'logos/ADIB.png',
               points: [
@@ -217,10 +217,10 @@ export const data = {
               period: 'Mar 2026 – Present',
               logo: 'logos/AccessManager.png',
               points: [
-                'Developed an Access Manager module for authentication, JWT generation and validation, role-based authorization, and centralized security.',
-                'Implemented secure login, user management, role management, and access control.',
-                'Enforced role-based and endpoint-level authorization with Spring Security.',
-                'Managed token refresh, expiry, and lifecycle to protect user sessions.',
+            'Developed a centralized Access Manager for client organizations, product mapping, user onboarding, and access management across multiple enterprise products.',
+                'Implemented centralized user and role management, with product-based access and dynamic menus driven by assigned roles and permissions.',
+                'Implemented JWT authentication and Spring Security authorization, exposing authentication APIs consumed by other products through WebClient, with centralized user identity management.',
+                'Implemented password management, automated email notifications, audit logs, operational logs, exception logs, and login history for security and traceability.',
               ],
             },
           ],
