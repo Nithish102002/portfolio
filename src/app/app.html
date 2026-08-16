@@ -97,7 +97,9 @@
             <span class="icon-tile"><app-icon name="user" /></span>
             <h3>Who I Am</h3>
           </div>
-          <p class="about-text">{{ data.profile.about }}</p>
+          @for (para of data.profile.about; track $index) {
+            <p class="about-text">{{ para }}</p>
+          }
         </div>
         <div class="about-list">
           @for (item of data.highlights; track item.title; let i = $index) {
