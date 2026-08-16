@@ -863,12 +863,23 @@ main {
   flex-direction: column;
 }
 
+.about-focus {
+  background: linear-gradient(135deg, var(--primary-soft), var(--accent-soft));
+  border: 1px solid rgba(37, 99, 235, 0.35);
+  padding: 26px 28px;
+}
+
+.about-focus .about-head h3 {
+  font-size: 20px;
+}
+
 .about-focus-text {
   margin: 0;
-  font-size: 14.5px;
+  font-size: 16px;
   line-height: 1.7;
   color: var(--text-soft);
   text-align: justify;
+  font-weight: 500;
 }
 
 .about-card .about-text:first-of-type {
