@@ -74,7 +74,7 @@ export const data = {
       'Committed to continuous learning, adapting to new technologies, and taking on challenging development opportunities.',
     ],
     focus:
-      'Currently focused on backend engineering for enterprise products — building secure, scalable services with Java and Spring Boot, integrating distributed systems and external APIs, and designing efficient, optimized database solutions.',
+      'Currently working on Access Manager — a centralized user, role, and product-access management platform built with Java and Spring Boot.',
     email: 'nithishbabu102002@gmail.com',
     phone: '+91 9994273471',
     location: 'Salem, Tamil Nadu, India',
