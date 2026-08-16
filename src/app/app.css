@@ -850,7 +850,6 @@ main {
   flex: 1;
   margin-top: 20px;
   gap: 12px;
-  justify-content: space-between;
 }
 
 .about-card {
