@@ -855,6 +855,7 @@ main {
 .about-card {
   display: flex;
   flex-direction: column;
+  align-self: start;
 }
 
 .about-card .about-text:first-of-type {
