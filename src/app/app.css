@@ -855,7 +855,14 @@ main {
 .about-card {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+}
+
+.about-card .about-text:first-of-type {
+  margin-top: auto;
+}
+
+.about-card .about-text:last-of-type {
+  margin-bottom: auto;
 }
 
 .about-list {
