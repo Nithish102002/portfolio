@@ -835,9 +835,14 @@ main {
 }
 
 .about-text {
-  margin: 0 0 22px;
-  font-size: 15.5px;
+  margin: 0 0 18px;
+  font-size: 16.5px;
+  line-height: 1.75;
   color: var(--text-soft);
+}
+
+.about-text:last-child {
+  margin-bottom: 0;
 }
 
 .about-points {
@@ -850,6 +855,7 @@ main {
 .about-card {
   display: flex;
   flex-direction: column;
+  justify-content: center;
 }
 
 .about-list {
