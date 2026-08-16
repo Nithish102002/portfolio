@@ -82,8 +82,9 @@ export const data = {
   highlights: [
     {
       icon: 'server',
-      title: 'Software Development',
-      detail: 'Building reliable, scalable applications with clean architecture and maintainable code.',
+      title: 'Enterprise Application Development',
+      detail:
+        'Developing business-driven applications that integrate multiple systems, services, and workflows to support enterprise operations.',
     },
     {
       icon: 'shield',
