@@ -859,11 +859,11 @@ main {
 }
 
 .about-card .about-text:first-of-type {
-  margin-top: auto;
+  margin-top: 12px;
 }
 
 .about-card .about-text:last-of-type {
-  margin-bottom: auto;
+  margin-bottom: 12px;
 }
 
 .about-list {
