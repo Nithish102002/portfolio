@@ -67,9 +67,10 @@ export const data = {
     summary:
       'Motivated software developer with hands-on experience in Java, Spring Boot, Microservices, SQL, and PL/SQL through enterprise application development. Strong knowledge of backend development, REST APIs, database integration, and secure application design. Eager to contribute technical skills, continuously learn, and deliver high-quality software solutions.',
     about: [
-      'I’m a Software Developer with hands-on experience contributing to enterprise applications and solving real-world business requirements through practical software solutions. I enjoy understanding how systems work end-to-end and translating business needs into reliable and user-focused applications.',
-      'I approach development with a strong focus on writing clean, maintainable code and building solutions that are reliable, efficient, and easy to evolve. I value attention to detail, structured problem-solving, and collaboration when working on complex requirements and application workflows.',
-      'I’m committed to continuous learning and professional growth, constantly improving my technical knowledge and exploring better ways to solve problems. I enjoy taking on new challenges, learning from real-world development experiences, and contributing to software that creates meaningful value for businesses and users.',
+      'Software Developer experienced in building enterprise applications and solving real-world business requirements. Strong focus on clean, maintainable, reliable, and efficient software solutions.',
+      'Skilled in understanding complex requirements and translating them into practical application workflows.',
+      'Detail-oriented problem solver with a focus on quality, performance, and continuous improvement.',
+      'Committed to continuous learning, adapting to new technologies, and taking on challenging development opportunities.',
     ],
     email: 'nithishbabu102002@gmail.com',
     phone: '+91 9994273471',
