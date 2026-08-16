@@ -68,11 +68,6 @@
                 <app-icon name="github" />
               </a>
             }
-            @if (data.profile.linkedin) {
-              <a [href]="data.profile.linkedin" target="_blank" rel="noopener" aria-label="LinkedIn">
-                <app-icon name="linkedin" />
-              </a>
-            }
           </div>
         }
       </div>
@@ -135,7 +130,9 @@
             <div class="chip-wrap">
               @for (item of group.items; track item.name) {
                 <span class="chip">
-                  <img class="chip-logo" [src]="item.logo" [alt]="item.name" />
+                  @if (item.logo) {
+                    <img class="chip-logo" [src]="item.logo" [alt]="item.name" />
+                  }
                   {{ item.name }}
                 </span>
               }
@@ -250,7 +247,7 @@
     <div class="container">
       <h2 class="section-title reveal" appReveal>Get in Touch</h2>
       <p class="section-sub reveal" appReveal>
-        Have a project in mind, an opportunity to discuss, or simply want to connect? Feel free to reach out. I'd be happy to hear from you.
+        Have an opportunity to discuss or simply want to connect? Feel free to reach out. I'd be happy to hear from you.
       </p>
       <div class="contact-grid">
         <a class="card contact-card reveal" appReveal="zoom" [href]="mailLink()" target="_blank" rel="noopener">
@@ -263,7 +260,14 @@
           <h3>Phone</h3>
           <p>{{ data.profile.phone }}</p>
         </a>
-        <div class="card contact-card reveal" appReveal="zoom" [style.transition-delay]="'240ms'">
+        @if (data.profile.linkedin) {
+          <a class="card contact-card reveal" appReveal="zoom" [style.transition-delay]="'240ms'" [href]="data.profile.linkedin" target="_blank" rel="noopener">
+            <span class="icon-tile"><app-icon name="linkedin" /></span>
+            <h3>LinkedIn</h3>
+            <p>Nithish babu G</p>
+          </a>
+        }
+        <div class="card contact-card reveal" appReveal="zoom" [style.transition-delay]="'360ms'">
           <span class="icon-tile"><app-icon name="pin" /></span>
           <h3>Location</h3>
           <p>{{ data.profile.location }}</p>

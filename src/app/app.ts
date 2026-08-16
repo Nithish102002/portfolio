@@ -18,9 +18,33 @@ interface NavLink {
 export class App implements AfterViewInit {
   protected readonly data = data;
 
-  protected readonly roles = ['Junior Software Developer'];
+  protected readonly roles = ['Software Developer'];
+
+  protected readonly codeHtml = [
+    `<span class="code-line" style="--d:0s"><span class="tok-kw">public class</span> <span class="tok-cls">Developer</span> {</span>`,
+    `<span class="code-line" style="--d:0.5s">  <span class="tok-kw">String</span> role = <span class="tok-str">"Software Developer"</span>;</span>`,
+    `<span class="code-line" style="--d:1s">  <span class="tok-kw">String</span>[] stack = { <span class="tok-str">"Java"</span>, <span class="tok-str">"Spring Boot"</span>, <span class="tok-str">"Angular"</span>, <span class="tok-str">"SQL"</span> };</span>`,
+    `<span class="code-line" style="--d:1.5s">  <span class="tok-kw">int</span> experience = <span class="tok-num">1</span>;</span>`,
+    `<span class="code-line" style="--d:2s">  <span class="tok-kw">boolean</span> openToWork = <span class="tok-kw">true</span>;</span>`,
+    `<span class="code-line" style="--d:2.5s">}</span>`,
+    `<span class="code-cursor" aria-hidden="true"></span>`,
+  ].join('\n');
+
+  protected readonly consoleHtml = [
+    `<span class="console-line" style="--d:3.2s"><span class="console-prompt">&gt;</span> Compiling Developer.java ...</span>`,
+    `<span class="console-line" style="--d:3.8s"><span class="console-ok">BUILD SUCCESSFUL</span></span>`,
+    `<span class="console-line" style="--d:4.4s"><span class="console-prompt">&gt;</span> Running: Developer.main</span>`,
+    `<span class="console-line" style="--d:5.1s">Hello, I'm NITHISH BABU G</span>`,
+    `<span class="console-line" style="--d:5.7s">Role: Software Developer</span>`,
+    `<span class="console-line" style="--d:6.3s">Stack: Java, Spring Boot, Angular, SQL</span>`,
+    `<span class="console-line" style="--d:6.9s">Experience: 1 year</span>`,
+    `<span class="console-line" style="--d:7.5s">Open to work: true</span>`,
+    `<span class="console-line" style="--d:8.1s"><span class="console-ok">Process finished with exit code 0</span></span>`,
+    `<span class="console-cursor" aria-hidden="true"></span>`,
+  ].join('\n');
 
   protected readonly navLinks: NavLink[] = [
+    { id: 'home', label: 'Home' },
     { id: 'about', label: 'About' },
     { id: 'skills', label: 'Skills' },
     { id: 'experience', label: 'Experience' },
@@ -95,7 +119,7 @@ export class App implements AfterViewInit {
     const body =
       'Hi Nithish,\n\nI came across your portfolio and would like to get in touch with you.\n\n\nRegards,\n[Your Name]';
     const mailto = `mailto:${data.profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    return 'https://mail.google.com/mail/?extsrc=mailto&url=' + encodeURIComponent(mailto);
+    return mailto;
   }
 
   toggleProject(index: number): void {

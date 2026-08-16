@@ -63,21 +63,21 @@ export const data = {
     photo: 'profile.jpg',
     role: 'Junior Software Developer',
     brief:
-      'A motivated and detail-oriented individual with a passion for learning, problem-solving, and creating effective solutions. Committed to continuous improvement, taking on new challenges, and delivering quality results with consistency and dedication.',
+      'I build reliable and scalable enterprise applications using Java, Spring Boot, Angular, REST APIs, and SQL, with hands-on experience in backend development, security, and application integration.',
     summary:
       'Motivated software developer with hands-on experience in Java, Spring Boot, Microservices, SQL, and PL/SQL through enterprise application development. Strong knowledge of backend development, REST APIs, database integration, and secure application design. Eager to contribute technical skills, continuously learn, and deliver high-quality software solutions.',
     points: [
       'Hands-on experience in Java, Spring Boot, and Microservices through enterprise application development.',
-      'Experience in Angular for building responsive and interactive web applications.',
-      'Strong understanding of backend development, REST APIs, database integration, and secure application design.',
+      'Experience in Angular for developing responsive and interactive web applications.',
+      'Strong understanding of backend development, REST APIs, database integration, and application security.',
       'Skilled in SQL and PL/SQL, including optimized queries, stored procedures, functions, and triggers.',
-      'Passionate about continuous learning, problem-solving, and delivering reliable, high-quality software solutions.',
+      'Experienced in implementing authentication, authorization, JWT, and role-based access control (RBAC).',
     ],
     email: 'nithishbabu102002@gmail.com',
     phone: '+91 9994273471',
     location: 'Salem, Tamil Nadu, India',
     github: '',
-    linkedin: '',
+    linkedin: 'https://www.linkedin.com/in/nithish-babu-g-a82692373',
   },
   highlights: [
     {
@@ -97,8 +97,9 @@ export const data = {
     },
     {
       icon: 'database',
-      title: 'SQL & PL/SQL',
-      detail: 'Writing efficient queries, stored procedures, functions, and triggers for reliable data management.',
+      title: 'Database Design & SQL',
+      detail:
+        'Designing scalable database schemas from scratch, including tables, relationships, constraints, indexes, and optimized SQL queries, with experience in PL/SQL procedures, functions, and triggers.',
     },
   ] as Highlight[],
   stats: [
@@ -139,8 +140,8 @@ export const data = {
       logo: 'logos/Botsedge.png',
       url: 'https://botsedge.ai/',
       points: [
-        'Gained hands-on experience in Core Java, OOP, JDBC, SQL, and PL/SQL through database-driven application development.',
-        'Developed optimized SQL queries, stored procedures, functions, and triggers for efficient backend processing.',
+        'Developed database-driven application components using Core Java, JDBC, SQL, and PL/SQL.',
+        'Developed and optimized SQL queries, stored procedures, functions, and triggers for backend processing.',
       ],
       highlights: [],
     },
@@ -154,7 +155,7 @@ export const data = {
       points: [],
       highlights: [
         {
-          name: 'Abu Dhabi Islamic Bank (ADIB) — Digital Onboarding & KYC Renewal Platform',
+          name: 'Digital Onboarding & KYC Renewal Platform',
           period: 'Oct 2025 – Feb 2026',
           logo: 'logos/ADIB.png',
           points: [
@@ -166,25 +167,13 @@ export const data = {
         },
         {
           name: 'Access Manager',
-          period: 'Mar 2026 – Jun 2026',
+          period: 'Mar 2026 – Present',
           logo: 'logos/AccessManager.png',
           points: [
             'Developed an Access Manager module for authentication, JWT generation and validation, role-based authorization, and centralized security.',
             'Implemented secure login, user management, role management, and access control.',
             'Enforced role-based and endpoint-level authorization with Spring Security.',
             'Managed token refresh, expiry, and lifecycle to protect user sessions.',
-          ],
-        },
-        {
-          name: 'Microfinance Loan Management System',
-          period: 'Jul 2026 – Present',
-          logo: 'logos/Microfinance.png',
-          points: [
-            'Contributed to a Microfinance Loan Management System for managing the end-to-end loan process.',
-            'Worked on customer and group management, loan processing, disbursement, repayments, interest calculation, penalties, prepayments, and loan closure.',
-            'Designed and integrated REST APIs connecting loan processes with core banking and reporting systems.',
-            'Implemented business rules for interest calculation, penalties, and prepayments to support accurate loan processing.',
-            'Added automated workflows and notifications to improve operational efficiency and reduce manual processing.',
           ],
         },
       ],
@@ -201,8 +190,8 @@ export const data = {
           period: 'Jul 2025 – Sep 2025',
           current: false,
           points: [
-            'Gained hands-on experience in Core Java, OOP, JDBC, SQL, and PL/SQL through database-driven application development.',
-            'Developed optimized SQL queries, stored procedures, functions, and triggers for efficient backend processing.',
+            'Developed database-driven application components using Core Java, JDBC, SQL, and PL/SQL.',
+            'Developed and optimized SQL queries, stored procedures, functions, and triggers for backend processing.',
           ],
           highlights: [],
         },
@@ -213,7 +202,7 @@ export const data = {
           points: [],
           highlights: [
             {
-              name: 'Abu Dhabi Islamic Bank (ADIB) — Digital Onboarding & KYC Renewal Platform',
+              name: 'Digital Onboarding & KYC Renewal Platform',
               period: 'Oct 2025 – Feb 2026',
               logo: 'logos/ADIB.png',
               points: [
@@ -225,25 +214,13 @@ export const data = {
             },
             {
               name: 'Access Manager',
-              period: 'Mar 2026 – Jun 2026',
+              period: 'Mar 2026 – Present',
               logo: 'logos/AccessManager.png',
               points: [
                 'Developed an Access Manager module for authentication, JWT generation and validation, role-based authorization, and centralized security.',
                 'Implemented secure login, user management, role management, and access control.',
                 'Enforced role-based and endpoint-level authorization with Spring Security.',
                 'Managed token refresh, expiry, and lifecycle to protect user sessions.',
-              ],
-            },
-            {
-              name: 'Microfinance Loan Management System',
-              period: 'Jul 2026 – Present',
-              logo: 'logos/Microfinance.png',
-              points: [
-                'Contributed to a Microfinance Loan Management System for managing the end-to-end loan process.',
-                'Worked on customer and group management, loan processing, disbursement, repayments, interest calculation, penalties, prepayments, and loan closure.',
-                'Designed and integrated REST APIs connecting loan processes with core banking and reporting systems.',
-                'Implemented business rules for interest calculation, penalties, and prepayments to support accurate loan processing.',
-                'Added automated workflows and notifications to improve operational efficiency and reduce manual processing.',
               ],
             },
           ],
