@@ -93,9 +93,9 @@ export const data = {
     },
     {
       icon: 'database',
-      title: 'Database Design & SQL',
+      title: 'System Design',
       detail:
-        'Designing scalable database schemas from scratch, including tables, relationships, constraints, indexes, and optimized SQL queries, with experience in PL/SQL procedures, functions, and triggers.',
+        'Designing end-to-end system architectures, application flows, and scalable database schemas with optimized SQL queries, procedures, and triggers.',
     },
   ] as Highlight[],
   stats: [
@@ -163,13 +163,24 @@ export const data = {
         },
         {
           name: 'Access Manager',
-          period: 'Mar 2026 – Present',
+          period: 'Mar 2026 – Jul 2026',
           logo: 'logos/AccessManager.png',
           points: [
                 'Developed a centralized Access Manager for client organizations, product mapping, user onboarding, and access management across multiple enterprise products.',
             'Implemented centralized user and role management, with product-based access and dynamic menus driven by assigned roles and permissions.',
             'Implemented JWT authentication and Spring Security authorization, exposing authentication APIs consumed by other products through WebClient, with centralized user identity management.',
             'Implemented password management, automated email notifications, audit logs, operational logs, exception logs, and login history for security and traceability.',
+          ],
+        },
+        {
+          name: 'A Bank — Loan Origination & Management System',
+          period: 'Aug 2026 – Present',
+          logo: 'logos/ABank.png',
+          points: [
+            'Developed a Retail and Corporate Banking Loan Origination & Management System with 4 core modules (LOS, LMS, Collateral, and Limits) to handle the complete loan process from application to post-approval management.',
+            'Developed the LOS (Loan Origination System) module to handle customer onboarding, credit assessment, and security checks before loan approval.',
+            'Developed the Collateral and Limits modules to manage collateral attachment and limit maintenance for customer loan accounts.',
+            'Managed the LMS (Loan Management System) module and end-to-end workflows to handle the complete loan lifecycle after approval.',
           ],
         },
       ],
@@ -210,13 +221,24 @@ export const data = {
             },
             {
               name: 'Access Manager',
-              period: 'Mar 2026 – Present',
+              period: 'Mar 2026 – Jul 2026',
               logo: 'logos/AccessManager.png',
               points: [
             'Developed a centralized Access Manager for client organizations, product mapping, user onboarding, and access management across multiple enterprise products.',
                 'Implemented centralized user and role management, with product-based access and dynamic menus driven by assigned roles and permissions.',
                 'Implemented JWT authentication and Spring Security authorization, exposing authentication APIs consumed by other products through WebClient, with centralized user identity management.',
                 'Implemented password management, automated email notifications, audit logs, operational logs, exception logs, and login history for security and traceability.',
+              ],
+            },
+            {
+              name: 'A Bank — Loan Origination & Management System',
+              period: 'Aug 2026 – Present',
+              logo: 'logos/ABank.png',
+              points: [
+                'Developed a Retail and Corporate Banking Loan Origination & Management System with 4 core modules (LOS, LMS, Collateral, and Limits) to handle the complete loan process from application to post-approval management.',
+                'Developed the LOS (Loan Origination System) module to handle customer onboarding, credit assessment, and security checks before loan approval.',
+                'Developed the Collateral and Limits modules to manage collateral attachment and limit maintenance for customer loan accounts.',
+                'Managed the LMS (Loan Management System) module and end-to-end workflows to handle the complete loan lifecycle after approval.',
               ],
             },
           ],
